@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dadosphere · the plan</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0c0c0c;--line:#262626;--ink:#fff;--ink2:#a8a8a8;--ink3:#6f6f6f;--pink:#FF2D87;
+--body:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--display:'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--ink);font-family:var(--body);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+#view{position:fixed;inset:0;overflow:hidden;background:#000}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;transition:transform 1.5s cubic-bezier(.7,0,.2,1)}
+#world.snap{transition:none}
+svg#wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;opacity:0;transition:opacity .8s}
+.far svg#wires{opacity:1}
+.node{position:absolute;width:1600px;height:900px;background:#000;overflow:hidden}
+.node.box{border:2px solid var(--line);background:#050505;border-radius:18px}
+.node .in{position:absolute;inset:0;transition:opacity .7s}
+.node .big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 190px/1.05 var(--display);letter-spacing:-.03em;opacity:0;transition:opacity .7s;pointer-events:none;padding:60px}
+.far .node .in{opacity:0}.far .node .big{opacity:1}
+.far .node.box{border-color:#3a3a3a}
+.final #n-podcast{border-color:var(--pink);box-shadow:0 0 0 14px rgba(255,45,135,.18),0 0 260px rgba(255,45,135,.55)}
+.final #n-podcast .big{color:var(--pink)}
+.pink{color:var(--pink)}.dim{color:var(--ink2)}.dimmer{color:var(--ink3)}
+
+/* ---------- core screen ---------- */
+#intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:44px;line-height:1.5}
+#intro .l2{color:var(--ink2)}
+.cur::after{content:"";display:inline-block;width:.55em;height:1.05em;background:var(--pink);vertical-align:-.16em;margin-left:.08em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#storm{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:40px;padding:0 180px;line-height:1.4}
+#wall{position:absolute;inset:0;overflow:hidden}
+#wall span{position:absolute;white-space:nowrap;font-size:22px;color:#5a5a5a}
+#stat{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity 1.2s}
+#stat.on{opacity:1}
+#stat b{display:block;font:800 300px/1 var(--display);letter-spacing:-.05em}
+#stat p{font-size:36px;line-height:1.5;max-width:1150px;margin:26px auto 0}
+#stat small{display:block;margin-top:34px;font-size:20px;color:var(--ink3)}
+#wm{position:absolute;left:800px;top:450px;transform:translate(-50%,-50%);font:800 130px/1 var(--display);letter-spacing:-.04em;opacity:0;transition:opacity .9s,left 1.2s cubic-bezier(.7,0,.2,1),top 1.2s cubic-bezier(.7,0,.2,1),font-size 1.2s cubic-bezier(.7,0,.2,1),transform 1.2s cubic-bezier(.7,0,.2,1);white-space:nowrap}
+#wm.on{opacity:1}
+#wm.corner{left:56px;top:44px;transform:none;font-size:30px}
+#wm i{font-style:normal;color:var(--pink)}
+#app{position:absolute;left:150px;top:128px;width:1300px;opacity:0;transition:opacity .5s}
+#app.on{opacity:1}
+.ask{font-size:36px;line-height:1.3;min-height:48px}
+.ask::before{content:"> ";color:var(--pink)}
+#status{margin-top:22px;font-size:24px;color:var(--ink2);min-height:34px}
+#status div{margin-bottom:6px}
+#status .ok::before{content:"✓ ";color:var(--pink)}
+.wlabel{margin-top:6px;font-size:18px;color:var(--ink3);letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+.wlabel .dot{width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.wlabel em{font-style:normal;border:1px solid var(--ink3);border-radius:99px;padding:1px 10px;font-size:14px}
+#woven{margin-top:16px;font-size:26px;line-height:1.62;opacity:0;transition:opacity .9s}
+#woven.on{opacity:1}
+#woven .q{border-bottom:2px solid transparent;padding:0 3px;transition:background .5s,border-color .5s}
+#woven .q.on{background:rgba(255,45,135,.2);border-color:var(--pink)}
+#after{margin-top:26px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;opacity:0;transition:opacity .6s}
+#after.on{opacity:1}
+.btn{border:2px solid var(--line);border-radius:10px;padding:13px 22px;font-size:22px;color:var(--ink);background:#0a0a0a;transition:background .2s,border-color .2s,color .2s}
+.btn:hover,.btn.hot{border-color:var(--pink);background:var(--pink);color:#000}
+.btn.ghost{color:var(--ink2)}
+.hide{display:none!important}
+.panel{position:absolute;left:110px;top:104px;width:1380px;height:752px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:44px 52px;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .45s,transform .45s;overflow:hidden}
+.panel.on{opacity:1;pointer-events:auto;transform:none}
+.panel h3{font:800 44px/1.15 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.panel .x{position:absolute;right:26px;top:18px;font-size:34px;color:var(--ink3)}
+.kick{font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:14px}
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.srcs div{border-left:3px solid var(--pink);padding:4px 0 4px 18px;font-size:19px;line-height:1.5;color:#ddd}
+.srcs small{display:block;color:var(--ink3);font-size:15px;margin-top:6px}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 26px}
+.themes span{border:2px solid var(--line);border-radius:10px;padding:14px 14px;font-size:17px;line-height:1.3;color:var(--ink2);min-height:76px}
+.themes span.rel{border-color:var(--pink);color:#fff}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards3>*{border:2px solid var(--line);border-radius:12px;padding:24px;font-size:20px;line-height:1.5;display:block;text-decoration:none}
+.cards3 a:hover{border-color:var(--pink)}
+.cards3 .t{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:12px}
+.cards3 b{display:block;font:800 30px/1.2 var(--display);margin-bottom:10px}
+.cards3 small{display:block;margin-top:14px;color:var(--ink3);font-size:17px}
+#check{display:grid;place-items:center;text-align:center}
+#check .qq{font:800 76px/1.15 var(--display);letter-spacing:-.03em}
+#check .yn{margin-top:44px;display:flex;gap:22px;justify-content:center}
+#check .yn .btn{font-size:30px;padding:16px 46px}
+#check .note{margin-top:34px;font-size:20px;color:var(--ink3);min-height:30px}
+#core10 p{font-size:23px;line-height:1.55;color:#ddd;max-width:1200px;margin-top:10px}
+#core10 ol{margin:24px 0 0 0;columns:2;column-gap:46px;list-style:none;counter-reset:n}
+#core10 li{font-size:18.5px;line-height:1.4;color:var(--ink2);margin-bottom:11px;break-inside:avoid;padding-left:40px;position:relative;counter-increment:n}
+#core10 li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;color:var(--pink)}
+
+/* ---------- map nodes ---------- */
+#essence{position:absolute;left:-400px;top:-470px;width:2400px;text-align:center;opacity:0;transition:opacity 1s .5s}
+.s-essence #essence{opacity:1}
+#essence h1{font:800 120px/1.05 var(--display);letter-spacing:-.04em}
+#essence p{font-size:44px;color:var(--ink2);margin-top:22px}
+#essence div{font-size:30px;color:var(--ink3);margin-top:26px;letter-spacing:.04em}
+#essence div b{color:#fff;font-weight:600}
+#finale{position:absolute;left:-560px;top:-1230px;width:2720px;text-align:center;opacity:0;transition:opacity 1s .6s}
+.final #finale{opacity:1}
+#finale h1{font:800 165px/1.05 var(--display);letter-spacing:-.04em}
+#finale p{font-size:90px;color:var(--pink);margin-top:36px}
+.pad{position:absolute;inset:0;padding:70px 90px}
+.pad h2{font:800 78px/1.06 var(--display);letter-spacing:-.035em;max-width:1400px}
+.pad .lead{font-size:32px;line-height:1.45;color:var(--ink2);margin-top:22px;max-width:1300px}
+.pad .lead b{color:#fff;font-weight:500}
+.foot{position:absolute;left:90px;right:90px;bottom:60px;font-size:26px;line-height:1.45;color:var(--ink2)}
+.foot b{color:#fff;font-weight:500}
+/* social */
+.phones{position:absolute;right:80px;top:120px;display:flex;gap:26px}
+.phone{width:290px;height:600px;border:3px solid #333;border-radius:38px;padding:22px 20px;display:flex;flex-direction:column;background:#000}
+.phone:nth-child(2){margin-top:50px}
+.phone .app{font-size:15px;color:var(--ink3);letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:22px}
+.phone .a{font-size:14px;color:var(--pink);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.phone .qn{font-size:19px;line-height:1.35;color:var(--ink2);margin-bottom:22px}
+.phone .an{font-size:23px;line-height:1.4;font-weight:500;flex:1}
+.phone .an.huge b{display:block;font:800 120px/1 var(--display);letter-spacing:-.05em}
+.phone .ft{font:800 16px var(--display);color:var(--ink3)}
+.formula{margin-top:44px;font-size:30px;line-height:1.9}
+.formula span{color:var(--pink)}
+/* podcast */
+.chairs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+.chairs div{border:2px solid var(--line);border-radius:14px;padding:22px 26px;font-size:22px;line-height:1.4;color:var(--ink2)}
+.chairs b{display:block;font:800 32px/1.2 var(--display);color:#fff;margin-bottom:8px}
+.chairs .rot{border-color:var(--pink)}
+.loop3{display:flex;align-items:stretch;gap:0;margin-top:30px}
+.loop3 div{flex:1;font-size:21px;line-height:1.4;color:var(--ink2);padding:0 26px 0 0}
+.loop3 b{display:block;font:800 34px var(--display);color:var(--pink);margin-bottom:6px}
+.loop3 div+div{border-left:2px solid var(--line);padding-left:26px}
+/* dad space */
+.chips{position:absolute;inset:0}
+.chips span{position:absolute;font-size:20px;color:#8a8a8a;border:1.5px solid #2c2c2c;border-radius:99px;padding:7px 16px;white-space:nowrap;background:#070707}
+.mid{position:absolute;left:400px;top:236px;width:800px;text-align:center;background:#050505;padding:30px 20px;border-radius:20px}
+.mid h2{font:800 76px/1.04 var(--display);letter-spacing:-.035em}
+.mid p{font-size:28px;line-height:1.45;color:var(--ink2);margin-top:20px}
+.mid p b{color:#fff;font-weight:500}
+/* outreach */
+.thread{position:absolute;right:90px;top:150px;width:660px;border:2px solid var(--line);border-radius:14px;padding:26px 30px;background:#0a0a0a}
+.thread .sub{font-size:17px;color:var(--ink3);margin-bottom:10px}
+.thread .p{font-size:25px;line-height:1.4;font-weight:500}
+.thread .r{margin-top:22px;border-left:3px solid var(--pink);padding-left:20px;font-size:20px;line-height:1.5;color:#ddd}
+.thread .r small{display:block;color:var(--pink);font-size:16px;margin-bottom:8px;letter-spacing:.06em}
+.places{margin-top:40px;font-size:34px;line-height:1.7}
+.places span{color:var(--ink3);font-size:22px;margin-left:14px}
+.emb{position:absolute;right:40px;top:50%;width:720px;height:720px;transform:translateY(-50%) rotate(-6deg);opacity:.17}
+.steps{display:flex;gap:22px;margin-top:44px}
+.steps>div{flex:1;border:2px solid var(--pink);border-radius:14px;padding:22px 24px;font:800 30px/1.2 var(--display);background:rgba(0,0,0,.6)}
+.steps i{display:block;font-style:normal;color:var(--pink);font-size:20px;letter-spacing:.12em;margin-bottom:8px}
+/* philosophy */
+.phil{display:grid;align-content:center;padding:0 110px}
+.phil .kick{font-size:22px}
+.phil h2{font:800 96px/1.04 var(--display);letter-spacing:-.04em}
+.phil .lead{font-size:34px;line-height:1.45;color:var(--ink2);margin-top:30px;max-width:1300px}
+.phil .lead b{color:#fff;font-weight:500}
+.proof{margin-top:38px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.proof div{border-left:3px solid var(--pink);padding-left:22px;font-size:23px;line-height:1.45;color:#ddd}
+.proof small{display:block;color:var(--ink3);font-size:17px;margin-top:8px}
+.chain{margin-top:10px}
+.chain div{font:800 104px/1.12 var(--display);letter-spacing:-.04em}
+.chain div:nth-child(2){padding-left:120px;color:#d9d9d9}
+.chain div:nth-child(3){padding-left:240px;color:var(--pink)}
+.chain i{font-style:normal;color:var(--ink3);font-size:.6em;margin-right:.3em}
+/* business */
+.tiers{position:absolute;left:90px;right:90px;bottom:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:end}
+.tier{border:2px solid var(--line);border-radius:16px;padding:28px 30px;background:#0a0a0a}
+.tier:nth-child(1){height:330px}.tier:nth-child(2){height:440px}.tier:nth-child(3){height:550px;border-color:var(--pink)}
+.tier .n{font:800 26px var(--display);color:var(--pink)}
+.tier b{display:block;font:800 42px/1.1 var(--display);letter-spacing:-.02em;margin:10px 0 14px}
+.tier p{font-size:22px;line-height:1.45;color:var(--ink2)}
+.tier p+p{margin-top:12px}
+.tier p b{display:inline;font:inherit;color:#fff;margin:0;letter-spacing:0}
+/* market */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:60px}
+.nums b{color:#fff;display:block;font:800 150px/1 var(--display);letter-spacing:-.05em}
+.nums div{font-size:25px;line-height:1.4;color:var(--ink2)}
+.nums small{display:block;font-size:17px;color:var(--ink3);margin-top:10px}
+
+.eggs{display:flex;gap:22px;justify-content:center;margin-top:46px}
+.egg{width:190px;height:250px;border-radius:16px;border:2px solid #333;background:#111;display:grid;place-items:center;text-align:center;position:relative;transition:border-color .4s,background .4s}
+.egg span{grid-area:1/1;transition:opacity .35s}
+.egg .qm{font:800 96px var(--display);color:var(--pink)}
+.egg .nm{font:800 25px/1.2 var(--display);padding:14px;opacity:0}
+.egg.open{border-color:var(--pink);background:#000}.egg.open .qm{opacity:0}.egg.open .nm{opacity:1}
+.egg.wob{animation:wob .45s ease-in-out}
+@keyframes wob{50%{transform:rotateY(90deg)}}
+#p-mystery p{font-size:23px;color:var(--ink2);margin-top:40px;text-align:center}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.g3>div{border:2px solid var(--line);border-radius:16px;padding:26px 28px;background:#0a0a0a;min-height:520px}
+.g3>div:nth-child(3){border-color:var(--pink)}
+.g3 .n{font:800 20px var(--display);color:var(--pink);letter-spacing:.12em;text-transform:uppercase}
+.g3 b.t{display:block;font:800 36px/1.1 var(--display);letter-spacing:-.02em;margin:10px 0 12px}
+.g3 p{font-size:21px;line-height:1.45;color:var(--ink2)}
+.g3 p+p{margin-top:14px}
+.g3 p b{color:#fff;font-weight:500}
+.g3 .who{color:#fff;font-size:22px;line-height:1.55}
+.ring div{position:absolute;width:340px;border:2px solid var(--line);border-radius:14px;padding:20px 22px;font-size:23px;line-height:1.35;background:#0a0a0a}
+.ring div b{display:block;font:800 24px var(--display);color:var(--pink);margin-bottom:6px}
+.ringmid{position:absolute;left:440px;top:315px;width:720px;text-align:center}
+.ringmid h2{font:800 66px/1.05 var(--display);letter-spacing:-.035em}
+.ringmid p{font-size:25px;line-height:1.45;color:var(--ink2);margin-top:18px}
+.ringmid p b{color:#fff;font-weight:500}
+.prayer{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:34px;font-size:30px;line-height:1.42;color:#ddd}
+.prayer p+p{margin-top:24px}
+.prayer .hl{color:var(--pink)}
+.film{position:absolute;left:190px;top:128px;width:1220px;height:688px;border-radius:14px;overflow:hidden;background:#111;cursor:pointer}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.pbtn{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(0,0,0,.55);border:3px solid var(--pink);display:grid;place-items:center;font-size:60px;padding-left:10px;transition:opacity .3s}
+.film.playing .pbtn{opacity:0}
+.play{position:absolute;right:90px;top:60px;border:1px solid #333;border-radius:99px;padding:8px 18px;font-size:16px;color:var(--ink3)!important;text-decoration:none;color:#fff}
+.play:hover{background:var(--pink);color:#000}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px}
+.toc div{font-size:22px;line-height:1.4;color:var(--ink2);padding:0 24px}
+.toc div+div{border-left:2px solid var(--line)}
+.toc div:first-child{padding-left:0}
+.toc b{display:block;font:800 40px var(--display);color:#fff;margin-bottom:8px}
+.toc div:last-child b{color:var(--pink)}
+.seasons{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px}
+.seasons span{border:2px solid var(--line);border-radius:12px;padding:18px 18px;font:800 24px/1.2 var(--display);min-height:104px;background:#0a0a0a}
+.seasons span i{display:block;font:400 15px var(--body);color:var(--pink);letter-spacing:.1em;margin-bottom:8px;font-style:normal}
+.pills{display:flex;gap:18px;justify-content:center;margin-top:24px}
+.pills span{border-radius:99px;padding:12px 26px;font-size:22px;font-weight:600}
+.pills span:first-child{background:var(--pink);color:#000}.pills span:last-child{background:#fff;color:#000}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#view{touch-action:none}
+#orb{position:absolute;left:0;top:0;width:1600px;height:900px;opacity:0;transition:opacity 1.6s;pointer-events:none}
+#n-core.orb-on #orb{opacity:.9}#n-core.orb-dim #orb{opacity:.16}
+.far #n-core #orb{opacity:.75}
+.far .node .in{pointer-events:none}
+.far .node{cursor:pointer}
+.bw{display:flex;flex-direction:column;align-items:center;gap:36px}
+.bw svg{width:400px;height:400px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.bw svg .pk{stroke:var(--pink)}.bw svg .pf{fill:var(--pink);stroke:none}
+.g3 svg{width:74px;height:74px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;float:right;margin:-4px -4px 0 10px}
+.g3 svg .pk{stroke:var(--pink)}.g3 svg .pf{fill:var(--pink);stroke:none}
+.chairs svg{width:64px;height:64px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;float:right;margin-left:10px}
+.chairs svg .pk{stroke:var(--pink)}
+.egg{cursor:pointer}
+.egg:not(.open):not(.wob){animation:idle 2.6s ease-in-out infinite}
+.egg:nth-child(2n):not(.open):not(.wob){animation-delay:-1.3s}
+@keyframes idle{50%{transform:translateY(-8px)}}
+#hud{position:fixed;right:16px;bottom:12px;display:flex;gap:10px;align-items:center;font-size:12px;color:#555;z-index:5;transition:opacity .6s}
+@media (pointer:coarse){#hud span{display:none}#hud button{min-width:52px;min-height:46px;font-size:17px;border-radius:10px;background:rgba(0,0,0,.6)}}
+#hud button{border:1px solid #2a2a2a;border-radius:6px;padding:5px 10px;color:#777;font-size:12px}
+#hud button:hover{color:#fff;border-color:var(--pink)}
+body.quiet #hud{opacity:0}
+body.quiet{cursor:none}
+@media (prefers-reduced-motion:reduce){.egg{animation:none!important}#world{transition:none}.cur::after{animation:none}}
+</style>
+</head>
+<body>
+<div id="view"><div id="world" class="snap">
+  <svg id="wires" aria-hidden="true"></svg>
+
+  <div id="essence"><h1>This is the Dadosphere.</h1><p>A living gallery of men's insight and advice.</p><div><b>699</b> men &nbsp;·&nbsp; <b>4,465</b> answers &nbsp;·&nbsp; <b>30</b> countries &nbsp;·&nbsp; ages <b>18 to 70</b></div><div style="margin-top:14px">Phase one. Launched Father's Day 2026. Not pushed since.</div></div>
+  <div id="finale"><h1>The first line of defence.<br>And attack.</h1><p>The podcast is the open slot.</p></div>
+
+  <!-- CORE -->
+  <section class="node" id="n-core" style="left:0;top:0">
+    <div class="big"><span>Dado<span class="pink">sphere</span></span></div>
+    <canvas id="orb" width="1600" height="900"></canvas>
+    <div class="in">
+      <div id="intro"><div><div class="l1"></div><div class="l2"></div></div></div>
+      <div id="storm"><span id="st"></span></div>
+      <div id="wall"></div>
+      <div id="stat"><div><b><span id="pct">79</span><span class="pink">%</span></b><p>of men told us there was something on their mind in the last year that they wanted to talk about. And didn't.</p><small>328 of 414 men who answered the question. Source: the Dadosphere archive.</small></div></div>
+      <div id="wm">Dado<i>sphere</i></div>
+      <div id="app">
+        <div class="ask" id="askline"></div>
+        <div id="status"></div>
+        <div class="wlabel hide" id="wlabel"><span class="dot"></span><span id="wl"></span><em>beta</em></div>
+        <div id="woven"></div>
+        <div id="after">
+          <button class="btn" id="b-read"></button>
+          <button class="btn" id="b-useful">Yep, this was useful</button>
+          <button class="btn hide" id="b-again">Ask again</button>
+          <button class="btn hide" id="b-gallery">View the gallery of related topics</button>
+          <button class="btn hide" id="b-links">Three links</button>
+        </div>
+      </div>
+
+      <div class="panel" id="p-src"><button class="x" data-x>×</button><div class="kick">the real answers</div><h3 id="src-h"></h3><div class="srcs" id="src-list"></div></div>
+
+      <div class="panel" id="p-mystery"><div class="kick" style="text-align:center">mystery dads</div><h3 style="text-align:center">Some answers come from dads you know.<br>You never know which.</h3>
+        <div class="eggs"><div class="egg"><span class="qm">?</span><span class="nm">Dan Snow</span></div><div class="egg"><span class="qm">?</span><span class="nm">Tim Campbell</span></div><div class="egg"><span class="qm">?</span><span class="nm">George the Poet</span></div><div class="egg"><span class="qm">?</span><span class="nm">Rory Sutherland</span></div><div class="egg"><span class="qm">?</span><span class="nm">Joe Wicks</span></div><div class="egg"><span class="qm">?</span><span class="nm"></span></div></div>
+        <p>Same ten questions as every other man. No name on the answer. Invited so far. Not all have answered yet.</p>
+      </div>
+
+      <div class="panel" id="p-gallery"><button class="x" data-x>×</button><div class="kick">the gallery</div><h3>3,536 answers. Ten themes. Every word a man's own.</h3>
+        <div class="themes"><span>Masculinity &amp; Identity</span><span class="rel">Fatherhood, Family &amp; Being Fathered</span><span>Struggle, Shame &amp; Vulnerability</span><span>What Helped</span><span class="rel">Connection, Isolation &amp; Intimacy</span><span>Legacy &amp; Purpose</span><span>Present Tense &amp; Becoming</span><span>The Body, Health &amp; Mortality</span><span>Work, Money &amp; Provision</span><span>Humour &amp; Banter</span></div>
+        <div class="cards3">
+          <div>“I thought that a man should only work and provide only money, but its not like that, he needs to be present next to his son, more time...not money”<small>asked: something you believed about being a man that turned out to be wrong</small></div>
+          <div>“When my kids were first born. I felt lost and completely inadequate. I still do feel that way sometimes. It's just the triggers are different.”<small>asked: when have you felt most lost</small></div>
+          <div>“my children, just to try and apologise and explain why sometimes i felt i've not been the best father i could have been”<small>asked: the conversation you most wish you could have</small></div>
+        </div>
+      </div>
+
+      <div class="panel" id="p-links"><button class="x" data-x>×</button><div class="kick">where to go next</div><h3>A conversation is the start. Then a door into the real world.</h3>
+        <div class="cards3" style="margin-top:30px">
+          <a href="https://www.thenewfatherhood.org" target="_blank" rel="noopener"><div class="t">a resource</div><b>The New Fatherhood</b>A newsletter exploring modern fatherhood, mental health and emotional legacy.<small>thenewfatherhood.org</small></a>
+          <a href="https://www.thedadsnet.com" target="_blank" rel="noopener"><div class="t">an online community</div><b>Dadsnet</b>The UK's largest online community for fathers.<small>thedadsnet.com</small></a>
+          <a href="https://www.dadlasoul.com" target="_blank" rel="noopener"><div class="t">in the real world</div><b>Dad La Soul</b>Playdates for dads and their kids. Grassroots, in person, built for connection.<small>dadlasoul.com</small></a>
+        </div>
+        <p class="dim" style="font-size:20px;margin-top:30px">Matched from a directory of 95 organisations, sorted by what the man asked about.</p>
+      </div>
+
+      <div class="panel" id="p-check"><div id="check" style="height:100%"><div><div class="qq" id="cq"></div><div class="yn"><button class="btn" id="cy">Yes</button><button class="btn ghost">No</button></div><div class="note" id="cn"></div></div></div></div>
+
+      <div class="panel" id="core10"><div class="kick">help another man</div><h3>Answer the Dadosphere core questions</h3>
+        <p>Ten questions, built from what men come here to ask and the known drivers of men's mental health. Short or long, your call. Your answers are anonymous. They go into the searchable gallery, and they are stitched together to answer other men's questions. <span class="pink">That is how it all works.</span></p>
+        <ol id="tenlist"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL -->
+  <section class="node box" id="n-social" style="left:-2200px;top:-1300px">
+    <div class="big">Social feeds</div>
+    <div class="in"><div class="pad" style="right:980px">
+      <div class="kick">tiktok · instagram · substack</div>
+      <h2 style="font-size:68px">One formula.</h2>
+      <p class="lead">Every post is a man's <b>exact words</b>, pulled from the questions and the answers.</p>
+      <div class="formula"><span>01</span> a man asks<br><span>02</span> men answer<br><span>03</span> one card a day<br><span>04</span> the card sends men back to ask</div>
+    </div>
+    <div class="phones">
+      <div class="phone"><div class="app">TikTok</div><div class="a">men were asked</div><div class="qn">What did you believe about being a man that turned out to be wrong?</div><div class="an">“he needs to be present next to his son, more time...not money”</div><div class="ft">Dadosphere</div></div>
+      <div class="phone"><div class="app">Instagram</div><div class="a">from the archive</div><div class="an huge"><b>79<span class="pink">%</span></b>of men had something on their mind last year they wanted to talk about. And didn't.</div><div class="ft">Dadosphere</div></div>
+      <div class="phone"><div class="app">TikTok</div><div class="a">men were asked</div><div class="qn">The moment you're most proud of?</div><div class="an">“all 3 of my kids dove into the wave as one, like little dolphins.”</div><div class="ft">Dadosphere</div></div>
+    </div></div>
+  </section>
+
+  <!-- PODCAST -->
+  <section class="node box" id="n-podcast" style="left:2200px;top:-1300px">
+    <div class="big">The podcast</div>
+    <div class="in"><div class="pad">
+      <div class="kick">the podcast · video first</div>
+      <h2>The flagship of the dad space.</h2>
+      <div class="chairs">
+        <div><svg viewBox="0 0 100 100"><rect class="pk" x="38" y="8" width="24" height="46" rx="12"/><path d="M24 44a26 26 0 0 0 52 0M50 70v20M34 90h32"/></svg><b>Sam Conniff</b>Co-host, co-producer. Brings the archive and the question.</div>
+        <div><svg viewBox="0 0 100 100"><rect class="pk" x="38" y="8" width="24" height="46" rx="12"/><path d="M24 44a26 26 0 0 0 52 0M50 70v20M34 90h32"/></svg><b>A well-known dad</b>Co-host. The face people already trust.</div>
+        <div class="rot"><svg viewBox="0 0 100 100"><rect class="pk" x="38" y="8" width="24" height="46" rx="12"/><path d="M24 44a26 26 0 0 0 52 0M50 70v20M34 90h32"/></svg><b>The guest <span class="pink">rotates</span></b>Three kinds of guest. Three kinds of learning.</div>
+      </div>
+      <div class="loop3">
+        <div><b>Insight</b>Every episode opens on a real man's question from the archive.</div>
+        <div><b>Impact</b>We close by asking: are you happy for us to submit this interview to the Dadosphere?</div>
+        <div><b>Influence</b>Clips feed the socials. The socials send men back to ask.</div>
+      </div>
+    </div>
+    <div class="foot">Their answers join the archive. <b>The show feeds the thing that feeds the show.</b></div></div>
+  </section>
+
+  <section class="node box" id="n-guests" style="left:4800px;top:-1300px"><div class="in"><div class="pad">
+    <div class="kick">the podcast · who sits in the third chair</div>
+    <h2 style="font-size:64px">Three guests. Three kinds of learning.</h2>
+    <div class="g3">
+      <div><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="16"/><path d="M18 90a32 32 0 0 1 64 0"/><path class="pf" d="M82 6l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z"/></svg><div class="n">permission</div><b class="t">The dad you know</b><p>Not the press-tour answer. He gets the same ten questions as every other man.</p><p class="who">Dan Snow<br>Tim Campbell<br>George the Poet<br>Rory Sutherland<br>Joe Wicks</p><p><b>If he finds it hard, I'm allowed to.</b></p></div>
+      <div><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="16"/><path d="M18 90a32 32 0 0 1 64 0"/><path class="pk" d="M70 14h24v16H82l-8 8v-8h-4z"/></svg><div class="n">practice</div><b class="t">The dad who does the work</b><p>The people running the dad space. They have sat with a thousand dads and know what helps.</p><p class="who">Elliott Rae, Music.Football.Fatherhood<br>Dan Flanagan, Dad La Soul<br>Dope Black Dads<br>Andy's Man Club<br>The Dad Shift</p><p><b>Here is what to actually do.</b></p></div>
+      <div><svg viewBox="0 0 100 100"><circle cx="50" cy="36" r="16" stroke-dasharray="5 7"/><path d="M18 90a32 32 0 0 1 64 0" stroke-dasharray="5 7"/><path class="pk" d="M44 30a7 7 0 1 1 9 7c-3 1-3 3-3 5M50 48v1"/></svg><div class="n">proof</div><b class="t">The dad you've never heard of</b><p>Found in the archive, invited with his say-so. The stories no booker could find.</p><p class="who">“We just never had that early bond.”<br><br>“They gave me a second chance.”</p><p><b>A man like me got through it.</b></p></div>
+    </div>
+  </div></div></section>
+
+  <section class="node box" id="n-loop" style="left:7000px;top:-1300px"><div class="in">
+    <div class="pad" style="padding-top:60px"><div class="kick">the podcast · the comms engine</div></div>
+    <div class="ring">
+      <div style="left:630px;top:110px"><b>01</b>Every episode ends on one question to the audience.</div>
+      <div style="left:1180px;top:290px"><b>02</b>Listeners answer it. Anonymously, in their own words.</div>
+      <div style="left:1050px;top:650px"><b>03</b>Their answers join the archive.</div>
+      <div style="left:210px;top:650px"><b>04</b>The best ones open the next episode.</div>
+      <div style="left:80px;top:290px"><b>05</b>Clips, cards and Substack send new men in to ask.</div>
+    </div>
+    <div class="ringmid"><h2>The audience is the content.</h2><p>The Guardian brings the reach. <b>The Dadosphere brings the participation.</b></p></div>
+  </div></section>
+
+  <!-- DAD SPACE -->
+  <section class="node box" id="n-space" style="left:2200px;top:1300px">
+    <div class="big">The dad space</div>
+    <div class="in"><div class="chips" id="chips"></div>
+      <div class="mid"><div class="kick">the dad space</div><h2>It doesn't exist yet.</h2><p>Dozens of good organisations filling a gap with no shared strategy. <b>Disconnected. Unintentionally competitive.</b></p><p>Not the red pill or the blue pill. Two better ones.</p><div class="pills"><span>ask the men</span><span>find the real world</span></div></div>
+    </div>
+  </section>
+
+  <!-- OUTREACH -->
+  <section class="node box" id="n-out" style="left:-2200px;top:1300px">
+    <div class="big">Online outreach</div>
+    <div class="in"><div class="pad" style="right:800px">
+      <div class="kick">experience shares</div>
+      <h2 style="font-size:68px">Go where dads already ask.</h2>
+      <p class="lead">Daily scanning. Answer in the thread, with what men who have been there said.</p>
+      <div class="places">Dadsnet<span>forum</span><br>r/daddit<span>reddit</span><br>r/NewDads<span>reddit</span></div>
+    </div>
+    <div class="thread"><div class="sub">r/daddit · posted 2h ago</div><div class="p">How do I stay patient with my teenage daughter when she shuts me out?</div>
+      <div class="r"><small>FROM THE DADOSPHERE</small>One dad here said that once his daughters grew up they had “the same sort of conversations and bonds as I do with my friends”. He never expected that. More from men who have been there: thedadosphere.com</div></div>
+    <div class="foot" style="left:auto;width:660px">Useful first. Credibility builds one answer at a time.</div></div>
+  </section>
+
+  <!-- COURSES -->
+  <section class="node box" id="n-biz" style="left:0;top:1300px">
+    <div class="big">Seasons &amp; courses</div>
+    <div class="in"><div class="pad">
+      <div class="kick">how it sustains itself</div>
+      <h2 style="font-size:66px">Every season becomes a course.</h2>
+      <p class="lead">The series comes first. Each season seeds a low-cost course, built from content already made.</p>
+      <div class="seasons"><span><i>01</i>New Fatherhood</span><span><i>02</i>0 to 2</span><span><i>03</i>2 Kids Under 2</span><span><i>04</i>Raising Sons</span><span><i>05</i>Raising Daughters</span><span><i>06</i>Fathers of Girls</span><span><i>07</i>Transition to Adolescence</span><span><i>08</i>The Hellscape Years</span><span><i>09</i>Step Parenting</span><span><i>10</i>Childless by Choice</span></div>
+    </div>
+    <div class="foot"><b>The flagship:</b> one leadership cohort a year for the people who run the dad space.<br><b>Strands to pull:</b> mankeeping · emotional load · rites of passage.</div></div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="node" id="n-p1" style="left:-2200px;top:2900px"><div class="in"><div class="pad phil" style="padding-top:0;padding-bottom:0">
+    <div class="kick">why this works · 1 of 3</div>
+    <h2>The manosphere grows in a gap.</h2>
+    <p class="lead">The gap is the lost rite of passage between <b>father figures and boys</b>.</p>
+    <div class="proof">
+      <div>“How do I learn to be a good Dad when my own Dad was entirely absent from my life?”<small>a question asked of the Dadosphere</small></div>
+      <div>“I would like to sit down with my biological father that walked out on me to understand why he left”<small>from the archive</small></div>
+    </div>
+  </div></div></section>
+
+  <section class="node" id="n-p2" style="left:0;top:2900px"><div class="in"><div class="pad phil" style="padding-top:0;padding-bottom:0">
+    <div class="kick">why this works · 2 of 3</div>
+    <div class="chain"><div>Questions</div><div><i>→</i>conversation</div><div><i>→</i>connection.</div></div>
+    <p class="lead">Questions are the gateway drug to conversation. Conversation is the gateway drug to connection. <b>Connection is the answer to the men's mental health crisis.</b></p>
+  </div></div></section>
+
+  <section class="node" id="n-p3" style="left:2200px;top:2900px"><div class="in"><div class="pad phil" style="padding-top:0;padding-bottom:0">
+    <div class="kick">why this works · 3 of 3</div>
+    <h2>Being heard leads to being proud.</h2>
+    <p class="lead">When your experience is taken seriously, you start to take yourself seriously. <b>Confidence. Coherence.</b></p>
+    <p class="lead">A training ground for father figures across the UK. To reclaim, restore and renew what we mean when we say <span class="pink">our fathers</span>.</p>
+  </div></div></section>
+
+  <section class="node" id="n-counter" style="left:-2200px;top:4300px"><div class="in"><svg class="emb" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#FF2D87" stroke-linecap="butt">
+<circle cx="200" cy="215" r="150" stroke-width="26" stroke-dasharray="196 39.6" transform="rotate(-78 200 215)"/>
+<path d="M110 250 L200 160 L290 250" stroke-width="30"/><path d="M110 180 L200 90 L290 180" stroke-width="30"/><path d="M110 110 L200 20 L290 110" stroke-width="30"/>
+<path d="M200 250 V330" stroke-width="30"/></g></svg><div class="pad phil" style="padding-top:0;padding-bottom:0">
+    <div class="kick">the stance · the resistance</div>
+    <h2>This is the counter-strike.</h2>
+    <p class="lead">The manosphere gets one thing right. <b>It answers the questions nobody else will.</b></p>
+    <p class="lead">Then it sells the answer back to you. It is a grift.</p>
+    <p class="lead"><span class="pink">Same questions. Real men. Nothing to buy.</span></p>
+  </div></div></section>
+
+  <section class="node" id="n-rally" style="left:-2200px;top:5700px"><div class="in"><svg class="emb" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#FF2D87" stroke-linecap="butt">
+<circle cx="200" cy="215" r="150" stroke-width="26" stroke-dasharray="196 39.6" transform="rotate(-78 200 215)"/>
+<path d="M110 250 L200 160 L290 250" stroke-width="30"/><path d="M110 180 L200 90 L290 180" stroke-width="30"/><path d="M110 110 L200 20 L290 110" stroke-width="30"/>
+<path d="M200 250 V330" stroke-width="30"/></g></svg><div class="pad phil" style="padding-top:0;padding-bottom:0">
+    <div class="kick">the rally</div>
+    <h2 style="font-size:78px">If they were in the park,<br>you'd rally the street.</h2>
+    <p class="lead">Someone is at your son's door. Filling his head, taking his money, undoing what took you years to work out. <b>Every dad is worried. Nobody is coordinated.</b></p>
+    <div class="steps"><div><i>1</i>Join the dads.</div><div><i>2</i>Give your answers.</div><div><i>3</i>Pass them to a young man.</div></div>
+  </div></div></section>
+
+  <section class="node" id="n-found" style="left:0;top:4300px"><div class="in"><div class="pad">
+    <div class="kick">whatever the format · three creative foundations</div>
+    <div class="g3" style="margin-top:50px">
+      <div style="min-height:560px"><div class="n">01 · the argument</div><b class="t">The gap</b><p class="who">The manosphere lives in the space where the rite of passage between men and boys used to be.</p></div>
+      <div style="min-height:560px;border-color:var(--pink)"><div class="n">02 · the stance</div><b class="t">The counter-strike</b><p class="who">Not a commentary on the manosphere. An actual alternative, in the place those questions get asked.</p></div>
+      <div style="min-height:560px;border-color:var(--line)"><div class="n">03 · the measure</div><b class="t">The fabric</b><p class="who">The questions are the core and the podcast carries them. Success is an archive and a dad space that get stronger with every episode.</p></div>
+    </div>
+  </div></div></section>
+
+  <!-- PRAYER + THEORY -->
+  <section class="node" id="n-prayer" style="left:4400px;top:2900px"><div class="in"><div class="pad">
+    <div class="kick">the dad's prayer · the father's day film</div>
+    <div class="film" id="film"><video id="vid" src="prayer.mp4" poster="poster.jpg" playsinline preload="metadata"></video><div class="pbtn" id="pbtn">▶</div></div>
+  </div></div></section>
+
+  <section class="node" id="n-toc" style="left:6600px;top:2900px"><div class="in"><div class="pad phil" style="padding-top:0;padding-bottom:0">
+    <div class="kick">theory of change</div>
+    <h2>To get strength, give strength.</h2>
+    <p class="lead">Men come to ask. <b>They stay to answer.</b> Answering is the part that helps.</p>
+    <div class="toc"><div><b>Ask</b>The thing he has not said out loud.</div><div><b>Heard</b>Real answers from men who have been there.</div><div><b>Out the door</b>A real-world group, matched to what he asked.</div><div><b>Give</b>He answers the next man's question.</div></div>
+    <p class="lead" style="font-size:26px;margin-top:40px">The measure: men who ask, then walk through a door into real-world help.</p>
+  </div></div></section>
+
+  <!-- MARKET -->
+  <section class="node" id="n-mkt" style="left:2200px;top:4300px"><div class="in"><div class="pad">
+    <div class="kick">who is out there</div>
+    <h2>The audience is already listening.</h2>
+    <div class="nums">
+      <div><b>8<span class="pink">m</span></b>UK families with dependent children.<small>ONS, 2019</small></div>
+      <div><b>29<span class="pink">%</span></b>of UK men listen to a podcast every week. For women it is 24%.<small>Ofcom, 2026</small></div>
+      <div><b>29<span class="pink">%</span></b>of weekly UK podcast listeners use YouTube most.<small>Edison Research, 2026</small></div>
+    </div></div>
+    <div class="foot">Nobody owns the conversation with them about being a dad.</div></div>
+  </section>
+</div></div>
+
+<div id="hud"><span>→ next · ← back · swipe · tap the map</span><button id="h-prev" aria-label="Back">◀</button><button id="h-map">Map</button><button id="h-next" aria-label="Next">▶</button><button id="fs">Full screen</button></div>
+
+<script>
+var W=[{"reflection":"a few men here know that worry from one side or the other. one man worked two hours away in the early years and says \"We just never had that early bond\". he wants to tell his son \"I’m sorry I’ve let him down\". another wrote \"IT IS NOT HAVING MUCH TIME FOR ME KIDS BECAUSE OF MY NATURE OF WORK\" and says he does what he can to make it up to them. one man's own dad \"was a bit distant when I was young\", and he says \"I try and be a bit more present with my son\". another found that once his daughters grew up they had \"the same sort of conversations and bonds as I do with my friends\".","quotes":[{"text":"We just never had that early bond","source_id":4429},{"text":"I’m sorry I’ve let him down","source_id":4429},{"text":"IT IS NOT HAVING MUCH TIME FOR ME KIDS BECAUSE OF MY NATURE OF WORK","source_id":760},{"text":"was a bit distant when I was young","source_id":4759},{"text":"I try and be a bit more present with my son","source_id":4759},{"text":"the same sort of conversations and bonds as I do with my friends","source_id":4720}],"sources":[{"id":4429,"text":"My son to say I’m sorry I’ve let him down. I wasn’t ready to become a dad truth be told and we have clashed in recent years. I was living in a city 2 hours away for work when we found out and spent the first 4 years driving back on days off. We just never had that early bond.","demographic":null,"question_key":"wish_conversation"},{"id":4759,"text":"My own dad. He was a bit distant when I was young, and quite old school. He was a successful business man. He made sure the family all had a good life. He is also a very funny man, and all of my humour is based on his. I am a different kind of person to him though. I try and be a bit more present with my son, and get stuck in to the jobs which traditionally the dad didn't bother with.","demographic":null,"question_key":"the_man"},{"id":4720,"text":"I think the discovery that as your children grow up you can become friends with them rather than just a parent, and that you can enjoy together on an equal, adult level. I've now travelled with my daughters and had the same sort of conversations and bonds as I do with my friends. I don't remember ever considering that there might be a time when we'd have that relationship. I think I always expected it to be subservient to some degree!","demographic":null,"question_key":"dad_surprise"},{"id":760,"text":"IT IS NOT HAVING MUCH TIME FOR ME KIDS BECAUSE OF MY NATURE OF WORK, I TRY AS MUCH AS I CAN TO MAKE IT UP FOR THEM","demographic":"Man, 35-44","question_key":"most_lost"}]},{"reflection":"a few men here know this one. one is still waiting to have \"a quiet talk\" with his wife about a fight from five years back. another wishes he could \"truly express how sorry I am for the way I behaved\" to an ex. one man, after a separation that kept him from his kids, said \"I had to find the courage to admit everything I had done wrong to amend the relationship.\" another came close to divorce and says \"Realizing my mistake, I sincerely apologized to my wife and her parents. They gave me a second chance.\" one man owns being \"stubborn\" about small things, and another put it as \"drop your pride and apologize sincerely.\" none of them said the words came easy.","quotes":[{"text":"a quiet talk","source_id":4005},{"text":"truly express how sorry I am for the way I behaved","source_id":3741},{"text":"I had to find the courage to admit everything I had done wrong to amend the relationship.","source_id":4530},{"text":"Realizing my mistake, I sincerely apologized to my wife and her parents. They gave me a second chance.","source_id":4007},{"text":"stubborn","source_id":4550},{"text":"drop your pride and apologize sincerely.","source_id":4008}],"sources":[{"id":4007,"text":"Two years ago, my marriage almost ended in divorce, and that was the hardest time of my life.\n\nThe problem was that I failed to understand my wife’s feelings. Realizing my mistake, I sincerely apologized to my wife and her parents. They gave me a second chance.\n\nThanks to their forgiveness, we overcame the crisis, and now we are doing very well together.","demographic":"Man, 25-34","question_key":"most_lost"},{"id":4530,"text":"The day I felt most lost was when I had a huge argument with my partner. We had a brief separation. It seemed everything I was doing was wrong and even without trying I was screwing up. Not being with my children every day because of this argument put me into a horrible place mentally. I had to find the courage to admit everything I had done wrong to amend the relationship.","demographic":null,"question_key":"most_lost"},{"id":4005,"text":"I want to talk with my wife about a big decision we made 5 years ago.\n\nAt that time, we had a big fight. I was too emotional and made a mistake in how I treated her.\n\nNow, I want to have a quiet talk to say \"I'm sorry\" sincerely for my immature reaction.","demographic":"Man, 25-34","question_key":"wish_conversation"},{"id":3741,"text":"I wish I could have a deep conversation with one of my exes in which I could truly express how sorry I am for the way I behaved in our relationship.","demographic":"Man, 35-44","question_key":"wish_conversation"},{"id":4550,"text":"I feel I get communication wrong a lot of the time - with both my wife and kids.  Im stubborn and stand my ground too much on small things that dont really matter in the end","demographic":null,"question_key":"most_lost"},{"id":4008,"text":"I want to tell him \"Never hold your feelings inside, and always listen to your wife.\"\nWhen hard times come, men often stay silent and try to handle everything alone. \nBut that only makes things worse and hurts the people you love.\nIf you made a mistake, drop your pride and apologize sincerely. \nCommunication and listening are the only ways to protect your family and your life.","demographic":"Man, 25-34","question_key":"pass_on"}]}];
+var TEN=["In the last 12 months, has there been something on your mind you wanted to talk about but didn't?","How easy do you find it to talk to other men about the hard stuff?","What's the worst piece of advice about being a man you've ever received?","What's something you believed about being a man that turned out to be wrong?","What's one piece of advice that actually changed the way you live?","What's the conversation you most wish you could have, and with whom?","What's the most important thing you'd want your children to know?","When have you felt most lost, ashamed, or like you were getting it badly wrong?","What would you want to pass on to a younger man who's where you were once?","What kind of man are you trying to become?"];
+var QS=["I'm worried I'm distant from my kids.","I don't know how to say sorry to my partner.","How do I control my anger?","how to talk to my teenage son","I am not connecting with my wife","How do I learn to be a good Dad when my own Dad was entirely absent from my life?","how do i keep friends now i have kids and a full time job","Why am I tired all of the time","How do I share emotions with my family?","How do I stay patient with my teenage daughter when she shuts me out?","expecting my first child - nervous about it - best tips for new dad","What do I do with the anger","How do I look after myself and stay present with my child too?","How do I strengthen my relationship with my dad","how do I balance my attention fairly across my two kids","How do I deal with a hard toddler?","how did somebody else beat their debt","How do I cope with dating after coming out of a long term relationship?","what do i say to my 12 year old son who has discovered porn","how do i help my kids become kind","i cannot go on like this"];
+var ORGS=["Dadsnet","Dad La Soul","Music.Football.Fatherhood","Dope Black Dads","The Fatherhood Institute","The Dad Shift","Andy's Man Club","Men's Sheds","Dangerous Dads","Dad Matters UK","Dads House","Lads Need Dads","Future Men","Talk Club","The Proper Blokes Club","Black Dads Podcast","The New Fatherhood","Families Need Fathers","Dadly Does It","Sands United FC","Caring Dads","Two Dads UK","The Dad Course","DAD.info","Working Families","Mentell","A Band of Brothers","Gay Dads Talking"];
+var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var world=$('#world'),view=$('#view');
+
+/* ---------- camera ---------- */
+var N={core:[0,0],social:[-2200,-1300],podcast:[2200,-1300],space:[2200,1300],out:[-2200,1300],p1:[-2200,2900],p2:[0,2900],p3:[2200,2900],biz:[0,1300],counter:[-2200,4300],rally:[-2200,5700],found:[0,4300],guests:[4800,-1300],loop:[7000,-1300],prayer:[4400,2900],toc:[6600,2900],mkt:[2200,4300]};
+function nf(k){return [N[k][0]-30,N[k][1]-17,1660,934]}
+var MAP=[-2500,-1560,6600,3900];
+var FR=[{r:[0,0,1600,900]},{r:[-560,-560,2720,1530],c:'s-essence'},{r:MAP,c:'far'},{r:nf('social')},{r:nf('podcast')},{r:nf('guests')},{r:nf('loop')},{r:nf('space')},{r:nf('out')},{r:nf('p1')},{r:nf('counter')},{r:nf('rally')},{r:nf('p2')},{r:nf('p3')},{r:nf('prayer')},{r:nf('toc')},{r:nf('biz')},{r:nf('mkt')},{r:nf('found')},{r:MAP,c:'far final'}];
+var cam=0,PRAY=14;
+function place(){var r=FR[cam].r,vw=view.clientWidth,vh=view.clientHeight,s=Math.min(vw/r[2],vh/r[3]);
+  var tx=(vw-r[2]*s)/2-r[0]*s,ty=(vh-r[3]*s)/2-r[1]*s;
+  world.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+  world.className=(FR[cam].c||'');var v=$('#vid');if(v&&cam!==PRAY&&!v.paused)v.pause();}
+addEventListener('resize',function(){world.classList.add('snap');place();world.classList.add('snap');requestAnimationFrame(function(){world.classList.remove('snap')})});
+(function wires(){var h='';['social','podcast','space','out','biz'].forEach(function(k){h+='<line x1="800" y1="450" x2="'+(N[k][0]+800)+'" y2="'+(N[k][1]+450)+'" stroke="#5a5a5a" stroke-width="10" stroke-dasharray="4 30" stroke-linecap="round"/>'});$('#wires').innerHTML=h})();
+(function chips(){var c=$('#chips'),s=7;function rnd(){s=(s*9301+49297)%233280;return s/233280}
+  var slots=[],x,y;for(y=0;y<3;y++)for(x=0;x<4;x++)slots.push([40+x*392+rnd()*30,44+y*66+rnd()*14]);for(y=0;y<6;y++){slots.push([36+rnd()*24,262+y*86+rnd()*14]);slots.push([1236+rnd()*24,262+y*86+rnd()*14])}for(x=0;x<4;x++)slots.push([40+x*392+rnd()*30,806+rnd()*14]);
+  var ord=ORGS.slice().sort(function(a,b){return a.length-b.length});ORGS=[];while(ord.length){ORGS.push(ord.pop());if(ord.length)ORGS.push(ord.shift())}
+  ORGS.forEach(function(o,i){if(!slots[i])return;var e=document.createElement('span');e.textContent=o;e.style.left=slots[i][0]+'px';e.style.top=slots[i][1]+'px';e.style.transform='rotate('+((rnd()*10-5).toFixed(1))+'deg)';c.appendChild(e)})})();
+$('#tenlist').innerHTML=TEN.map(function(t){return '<li>'+t+'</li>'}).join('');
+
+/* ---------- act one ---------- */
+var gen=0,skip=false,busy=false,beat=-1,wake=null;
+function sleep(ms){return new Promise(function(res,rej){var g=gen;if(skip||RM)ms=Math.min(ms,0);var done=function(){wake=null;g===gen?res():rej('x')};wake=done;setTimeout(done,ms)})}
+async function type(el,t,ms){for(var i=0;i<t.length;i++){el.textContent+=t[i];if(!(skip||RM))await sleep(ms+(t[i]==='.'||t[i]===','?ms*3:0))}await sleep(0)}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function panels(id){document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.id===id)})}
+function reset(){gen++;skip=false;busy=false;if(wake)wake();
+  $('#intro .l1').textContent='';$('#intro .l2').textContent='';$('#intro .l1').className='l1 cur';$('#intro .l2').className='l2';
+  $('#intro').style.display='';$('#st').textContent='';$('#st').className='';$('#wall').innerHTML='';$('#stat').className='';
+  $('#wm').className='';$('#n-core').classList.remove('orb-on','orb-dim');$('#app').className='';$('#askline').textContent='';$('#askline').className='ask';$('#status').innerHTML='';
+  $('#wlabel').classList.add('hide');$('#woven').className='';$('#woven').innerHTML='';$('#after').className='';
+  ['#b-again','#b-gallery','#b-links'].forEach(function(s){$(s).classList.add('hide')});$('#b-useful').classList.remove('hide','hot');document.querySelectorAll('.egg').forEach(function(e){e.className='egg'});panels('');}
+
+async function ask(i){var w=W[i],n=w.sources.length;panels('');
+  $('#app').classList.add('on');$('#after').className='';$('#woven').className='';$('#wlabel').classList.add('hide');$('#status').innerHTML='';
+  var a=$('#askline');a.textContent='';a.className='ask cur';await sleep(500);await type(a,QS[i],48);await sleep(600);a.className='ask';
+  var st=$('#status');function line(t,c){var d=document.createElement('div');d.textContent=t;if(c)d.className=c;st.appendChild(d);return d}
+  var l=line('thinking');l.className='cur';await sleep(1500);l.className='ok';
+  l=line('pairing real answers');l.className='cur';await sleep(1400);l.className='ok';
+  line(n+' answers connected to your topic','ok');await sleep(1100);
+  l=line('threading them together now');l.className='cur';await sleep(1700);
+  st.innerHTML='';$('#wl').textContent='woven from what '+n+' men here shared';$('#wlabel').classList.remove('hide');
+  var h=esc(w.reflection);w.quotes.forEach(function(q){var t=esc(q.text);h=h.replace('"'+t+'"','<span class="q">'+t+'</span>')});
+  var wv=$('#woven');wv.innerHTML=h;wv.classList.add('on');await sleep(900);
+  var qs=wv.querySelectorAll('.q');for(var k=0;k<qs.length;k++){qs[k].classList.add('on');await sleep(420)}
+  $('#b-read').textContent='Read the '+n+' real answers';
+  $('#src-h').textContent=n+' men. Their exact words.';
+  $('#src-list').innerHTML=w.sources.map(function(s){var t=s.text.length>330?s.text.slice(0,330).replace(/\s+\S*$/,'')+' …':s.text;return '<div>'+esc(t)+(s.demographic?'<small>'+esc(s.demographic)+'</small>':'')+'</div>'}).join('');
+  await sleep(500);$('#after').classList.add('on');}
+
+var BEATS=[
+ async function(){var a=$('#intro .l1'),b=$('#intro .l2');await sleep(2600);await type(a,'Welcome to the Dadosphere.',105);await sleep(1300);a.className='l1';b.className='l2 cur';await type(b,"What's on your mind?",105)},
+ async function(){$('#intro').style.display='none';var s=$('#st');s.className='cur';
+   var d=[88,74,54,36,20];for(var i=0;i<5;i++){s.textContent='';await type(s,QS[i],d[i]);await sleep([2200,1700,1000,550,260][i])}
+   s.className='';var gap=360;for(var j=5;j<QS.length+10;j++){s.textContent=QS[j%QS.length];await sleep(gap);gap=Math.max(34,gap*.9)}
+   s.textContent='';var w=$('#wall');for(var k=0;k<150;k++){var e=document.createElement('span');e.textContent=QS[(k*7)%QS.length];e.style.left=(Math.random()*1500-150)+'px';e.style.top=(Math.random()*880)+'px';e.style.opacity=.35+Math.random()*.65;w.appendChild(e);if(k%2===0)await sleep(18)}
+   await sleep(1600);w.innerHTML='';await sleep(2000);$('#stat').classList.add('on')},
+ async function(){$('#stat').className='';await sleep(1200);var m=$('#wm');m.classList.add('on');$('#n-core').classList.add('orb-on');await sleep(3400);m.classList.add('corner');$('#n-core').classList.remove('orb-on');$('#n-core').classList.add('orb-dim');await sleep(1700);await ask(0)},
+ async function(){panels('p-mystery')},
+ async function(){var eg=document.querySelectorAll('.egg');for(var i=0;i<5;i++){if(eg[i].classList.contains('open'))continue;eg[i].classList.add('wob');await sleep(480);eg[i].classList.add('open');eg[i].classList.remove('wob');await sleep(380)}},
+ async function(){panels('');var b=$('#b-useful');b.classList.add('hot');await sleep(700);b.classList.add('hide');['#b-again','#b-gallery','#b-links'].forEach(function(s){$(s).classList.remove('hide')})},
+ async function(){$('#b-links').classList.add('hot');await sleep(450);$('#b-links').classList.remove('hot');panels('p-links')},
+ async function(){panels('p-check');var qs=[['Was this helpful?',''],['Are you okay?','If he says no: 24 support services, sorted by what he is facing.'],['Would you like to help another man?','']];
+   for(var i=0;i<3;i++){$('#cy').classList.remove('hot');$('#cq').textContent=qs[i][0];$('#cn').textContent=qs[i][1];await sleep(i===1?2600:1700);$('#cy').classList.add('hot');await sleep(650)}
+   $('#cy').classList.remove('hot');panels('core10')}
+];
+async function run(n){busy=true;skip=false;try{await BEATS[n]()}catch(e){}busy=false}
+function next(){quiet();
+  if(cam===0){if(busy){skip=true;if(wake)wake();return}
+    if(beat===3&&document.querySelectorAll('.egg.open').length>=5)beat=4;
+    if(beat<BEATS.length-1){beat++;run(beat)}else{panels('');cam=1;place()}}
+  else if(cam<FR.length-1){cam++;place()}}
+function prev(){quiet();if(cam>0){cam--;place()}else{reset();beat=0;run(0)}}
+async function side(fn){if(busy||cam!==0)return;busy=true;skip=false;try{await fn()}catch(e){}busy=false}
+
+$('#b-useful').onclick=function(e){e.stopPropagation();if(!busy&&beat>=2&&beat<=4){beat=4;next()}};
+$('#b-again').onclick=function(e){e.stopPropagation();side(function(){return ask(1)})};
+$('#b-gallery').onclick=function(e){e.stopPropagation();panels('p-gallery')};
+$('#b-links').onclick=function(e){e.stopPropagation();panels('p-links')};
+$('#b-read').onclick=function(e){e.stopPropagation();panels('p-src')};
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(e){e.stopPropagation();panels('')}});
+document.querySelectorAll('.panel').forEach(function(p){p.addEventListener('click',function(e){if(p.id!=='p-check'&&p.id!=='core10'&&p.id!=='p-mystery')e.stopPropagation()})});
+var swiped=0,pd=null,NODEFR={'n-core':0,'n-social':3,'n-podcast':4,'n-space':7,'n-out':8,'n-biz':16};
+var pts={},pin=null;
+function pdist(){var k=Object.keys(pts);if(k.length<2)return 0;var a=pts[k[0]],b=pts[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
+view.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};if(Object.keys(pts).length===2){pin={d:pdist(),done:false};pd=null;return}pd={x:e.clientX,y:e.clientY,lx:e.clientX}});
+view.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};
+  if(pin&&!pin.done&&pin.d>0){var r=pdist()/pin.d;
+    if(r<.72){pin.done=true;swiped=Date.now();quiet();if(busy){skip=true;if(wake)wake()}panels('');cam=2;place()}
+    else if(r>1.38&&world.classList.contains('far')){pin.done=true;swiped=Date.now();var k=Object.keys(pts),mx=(pts[k[0]].x+pts[k[1]].x)/2,my=(pts[k[0]].y+pts[k[1]].y)/2,el=document.elementFromPoint(mx,my),n=el&&el.closest('.node');if(n&&NODEFR[n.id]!=null){quiet();cam=NODEFR[n.id];place()}}}});
+function pend(e){delete pts[e.pointerId];if(Object.keys(pts).length<2&&pin){if(pin.done)swiped=Date.now();pin=null;pd=null}}
+view.addEventListener('pointerup',pend,true);view.addEventListener('pointercancel',pend,true);
+view.addEventListener('pointermove',function(e){if(pd){orbV+=(e.clientX-pd.lx)*.00035;pd.lx=e.clientX}});
+view.addEventListener('pointerup',function(e){if(!pd||Date.now()-swiped<300)return;var dx=e.clientX-pd.x,dy=e.clientY-pd.y;pd=null;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=Date.now();if(dx<0)next();else prev()}});
+view.addEventListener('pointercancel',function(){pd=null});
+view.addEventListener('click',function(e){if(e.target.closest('a'))return;if(Date.now()-swiped<450)return;
+  if(world.classList.contains('far')){var n=e.target.closest('.node');if(n&&NODEFR[n.id]!=null){quiet();cam=NODEFR[n.id];place();return}}
+  next()});
+document.querySelectorAll('.egg').forEach(function(g,i){g.addEventListener('click',function(e){e.stopPropagation();if(i>4||g.classList.contains('open'))return;g.classList.add('wob');setTimeout(function(){g.classList.add('open');g.classList.remove('wob')},440)})});
+(function(){var v=$('#vid'),f=$('#film');f.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-swiped<450)return;if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else v.pause()});v.addEventListener('play',function(){f.classList.add('playing')});v.addEventListener('pause',function(){f.classList.remove('playing')});v.addEventListener('ended',function(){f.classList.remove('playing')})})();
+$('#h-prev').onclick=function(){prev()};$('#h-next').onclick=function(){next()};
+$('#h-map').onclick=function(){quiet();if(busy){skip=true;if(wake)wake()}panels('');cam=2;place()};
+/* the sphere: one dot per answer, spins, flings with a swipe */
+var orbV=0;(function(){var c=$('#orb'),x=c.getContext('2d'),P=[],n=460,a=0;
+  for(var i=0;i<n;i++){var y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=i*2.399963;P.push([Math.cos(t)*r,y,Math.sin(t)*r,i%6===0])}
+  function draw(){x.clearRect(0,0,1600,900);var ca=Math.cos(a),sa=Math.sin(a);
+    for(var i=0;i<n;i++){var p=P[i],X=p[0]*ca+p[2]*sa,Z=p[2]*ca-p[0]*sa,d=(Z+1)/2;
+      x.globalAlpha=.12+.88*d;x.fillStyle=p[3]?'#FF2D87':'#fff';x.beginPath();x.arc(800+X*340,450+p[1]*340,1.2+3.2*d,0,6.2832);x.fill()}}
+  function tick(){a+=.0035+orbV;orbV*=.94;draw();requestAnimationFrame(tick)}
+  if(RM)draw();else tick()})();
+(function(){var I={'n-social':'<rect x="30" y="8" width="40" height="84" rx="9"/><path d="M44 82h12"/><circle class="pf" cx="50" cy="40" r="9"/>',
+ 'n-podcast':'<rect class="pk" x="38" y="8" width="24" height="46" rx="12"/><path d="M24 44a26 26 0 0 0 52 0M50 70v20M34 90h32"/>',
+ 'n-space':'<path d="M20 25L55 15M55 15L82 36M20 25L30 70M65 62L85 84M30 70L65 62" stroke-dasharray="2 7"/><circle cx="20" cy="25" r="7"/><circle cx="55" cy="15" r="7"/><circle cx="82" cy="36" r="7"/><circle cx="30" cy="70" r="7"/><circle class="pf" cx="65" cy="62" r="8"/><circle cx="85" cy="84" r="7"/>',
+ 'n-out':'<path d="M10 16h48v30H30L18 58V46h-8z"/><path class="pk" d="M44 56h46v26h-8v12L70 82H44z"/>',
+ 'n-biz':'<path d="M8 90h22V68h22V46h22"/><path class="pk" d="M74 46V24h18"/>'};
+ Object.keys(I).forEach(function(id){var b=document.querySelector('#'+id+' .big');b.innerHTML='<span class="bw"><svg viewBox="0 0 100 100">'+I[id]+'</svg><span>'+b.innerHTML+'</span></span>'})})();
+addEventListener('keydown',function(e){var k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='Enter'||k==='PageDown'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='f'||k==='F'){full()}
+  else if(k==='Escape'){panels('')}});
+var qt;function quiet(){document.body.classList.remove('quiet');clearTimeout(qt);qt=setTimeout(function(){document.body.classList.add('quiet')},2500)}
+addEventListener('mousemove',quiet);
+var fb=$('#fs'),de=document.documentElement;
+function full(){try{if(document.fullscreenElement){document.exitFullscreen()}else{var r=de.requestFullscreen&&de.requestFullscreen();if(r&&r.catch)r.catch(function(){fb.textContent='Open in its own tab to go full screen'})}}catch(e){fb.textContent='Open in its own tab to go full screen'}}
+fb.addEventListener('click',function(e){e.stopPropagation();full()});
+$('#hud').addEventListener('click',function(e){e.stopPropagation()});$('#hud').addEventListener('pointerdown',function(e){e.stopPropagation()});
+
+place();requestAnimationFrame(function(){requestAnimationFrame(function(){world.classList.remove('snap')})});
+reset();beat=0;run(0);quiet();
+</script>
+</body>
+</html>
