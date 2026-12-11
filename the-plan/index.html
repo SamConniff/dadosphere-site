@@ -151,6 +151,11 @@ svg#wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;o
 .steps{display:flex;gap:22px;margin-top:44px}
 .steps>div{flex:1;border:2px solid var(--pink);border-radius:14px;padding:22px 24px;font:800 30px/1.2 var(--display);background:rgba(0,0,0,.6)}
 .steps i{display:block;font-style:normal;color:var(--pink);font-size:20px;letter-spacing:.12em;margin-bottom:8px}
+.ep{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.ep>div{border:2px solid var(--line);border-radius:14px;padding:20px 20px 24px;font-size:20px;line-height:1.4;color:var(--ink2);background:#0a0a0a}
+.ep>div:first-child{border-color:var(--pink)}
+.ep i{display:block;font:800 20px var(--display);font-style:normal;color:var(--pink);letter-spacing:.12em;margin-bottom:8px}
+.ep b{display:block;font:800 28px/1.15 var(--display);color:#fff;margin-bottom:8px}
 /* philosophy */
 .phil{display:grid;align-content:center;padding:0 110px}
 .phil .kick{font-size:22px}
@@ -267,7 +272,7 @@ body.quiet{cursor:none}
       <div id="intro"><div><div class="l1"></div><div class="l2"></div></div></div>
       <div id="storm"><span id="st"></span></div>
       <div id="wall"></div>
-      <div id="stat"><div><b><span id="pct">79</span><span class="pink">%</span></b><p>of men told us there was something on their mind in the last year that they wanted to talk about. And didn't.</p><small>328 of 414 men who answered the question. Source: the Dadosphere archive.</small></div></div>
+      <div id="stat"><div><b><span id="pct">79</span><span class="pink">%</span></b><p>of men told us there was something on their mind in the last year that they wanted to talk about. And didn't.</p><small>328 of 414 men who answered the question. Online survey, 2026, including a paid research panel. Source: the Dadosphere archive.</small></div></div>
       <div id="wm">Dado<i>sphere</i></div>
       <div id="app">
         <div class="ask" id="askline"></div>
@@ -351,6 +356,20 @@ body.quiet{cursor:none}
       </div>
     </div>
     <div class="foot">Their answers join the archive. <b>The show feeds the thing that feeds the show.</b></div></div>
+  </section>
+
+  <section class="node box" id="n-episode" style="left:4800px;top:-2700px"><div class="in"><div class="pad">
+    <div class="kick">the podcast · one episode</div>
+    <h2 style="font-size:60px">“Am I wrong to resent it?”</h2>
+    <p class="lead" style="margin-top:10px">Every episode is one real, anonymous question from a man. That is the whole device.</p>
+    <div class="ep">
+      <div><i>1</i><b>The question</b>Read out as he wrote it. No name.</div>
+      <div><i>2</i><b>The hosts</b>Answer it first, from their own lives.</div>
+      <div><i>3</i><b>The guest</b>The story he has not told before.</div>
+      <div><i>4</i><b>The archive</b>What hundreds of other men said.</div>
+      <div><i>5</i><b>The door</b>One real place to go next.</div>
+    </div></div>
+    <div class="foot">For dads. <b>And for the partners, mothers and sons who send it to them.</b></div></div>
   </section>
 
   <section class="node box" id="n-guests" style="left:4800px;top:-1300px"><div class="in"><div class="pad">
@@ -441,7 +460,7 @@ body.quiet{cursor:none}
     <h2>This is the counter-strike.</h2>
     <p class="lead">The manosphere gets one thing right. <b>It answers the questions nobody else will.</b></p>
     <p class="lead">Then it sells the answer back to you. It is a grift.</p>
-    <p class="lead"><span class="pink">Same questions. Real men. Nothing to buy.</span></p>
+    <p class="lead"><span class="pink">Same questions. Real men. The answers are free. Always.</span></p>
   </div></div></section>
 
   <section class="node" id="n-rally" style="left:-2200px;top:5700px"><div class="in"><svg class="emb" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#FF2D87" stroke-linecap="butt">
@@ -466,7 +485,7 @@ body.quiet{cursor:none}
   <!-- PRAYER + THEORY -->
   <section class="node" id="n-prayer" style="left:4400px;top:2900px"><div class="in"><div class="pad">
     <div class="kick">the dad's prayer · the father's day film</div>
-    <div class="film" id="film"><video id="vid" src="prayer.mp4" poster="poster.jpg" playsinline preload="metadata"></video><div class="pbtn" id="pbtn">▶</div></div>
+    <div class="film" id="film"><div style="display:grid;place-items:center;height:100%;text-align:center;padding:60px"><div><div style="font:800 64px/1.1 var(--display);letter-spacing:-.03em">The Dad's Prayer</div><p style="font-size:28px;color:var(--ink2);margin-top:22px">A 66-second film. Launched Father's Day 2026.</p><p style="font-size:28px;color:var(--pink);margin-top:14px">Ask Sam for the film.</p></div></div></div>
   </div></div></section>
 
   <section class="node" id="n-toc" style="left:6600px;top:2900px"><div class="in"><div class="pad phil" style="padding-top:0;padding-bottom:0">
@@ -486,7 +505,7 @@ body.quiet{cursor:none}
       <div><b>29<span class="pink">%</span></b>of UK men listen to a podcast every week. For women it is 24%.<small>Ofcom, 2026</small></div>
       <div><b>29<span class="pink">%</span></b>of weekly UK podcast listeners use YouTube most.<small>Edison Research, 2026</small></div>
     </div></div>
-    <div class="foot">Nobody owns the conversation with them about being a dad.</div></div>
+    <div class="foot">Nobody owns the conversation with them about being a dad. <b>And it is a parenting conversation: partners and mothers are part of the audience.</b></div></div>
   </section>
 </div></div>
 
@@ -501,11 +520,11 @@ var $=function(s){return document.querySelector(s)},RM=matchMedia('(prefers-redu
 var world=$('#world'),view=$('#view');
 
 /* ---------- camera ---------- */
-var N={core:[0,0],social:[-2200,-1300],podcast:[2200,-1300],space:[2200,1300],out:[-2200,1300],p1:[-2200,2900],p2:[0,2900],p3:[2200,2900],biz:[0,1300],counter:[-2200,4300],rally:[-2200,5700],found:[0,4300],guests:[4800,-1300],loop:[7000,-1300],prayer:[4400,2900],toc:[6600,2900],mkt:[2200,4300]};
+var N={core:[0,0],social:[-2200,-1300],podcast:[2200,-1300],space:[2200,1300],out:[-2200,1300],p1:[-2200,2900],p2:[0,2900],p3:[2200,2900],biz:[0,1300],counter:[-2200,4300],rally:[-2200,5700],found:[0,4300],guests:[4800,-1300],episode:[4800,-2700],loop:[7000,-1300],prayer:[4400,2900],toc:[6600,2900],mkt:[2200,4300]};
 function nf(k){return [N[k][0]-30,N[k][1]-17,1660,934]}
 var MAP=[-2500,-1560,6600,3900];
-var FR=[{r:[0,0,1600,900]},{r:[-560,-560,2720,1530],c:'s-essence'},{r:MAP,c:'far'},{r:nf('social')},{r:nf('podcast')},{r:nf('guests')},{r:nf('loop')},{r:nf('space')},{r:nf('out')},{r:nf('p1')},{r:nf('counter')},{r:nf('rally')},{r:nf('p2')},{r:nf('p3')},{r:nf('prayer')},{r:nf('toc')},{r:nf('biz')},{r:nf('mkt')},{r:nf('found')},{r:MAP,c:'far final'}];
-var cam=0,PRAY=14;
+var FR=[{r:[0,0,1600,900]},{r:[-560,-560,2720,1530],c:'s-essence'},{r:MAP,c:'far'},{r:nf('social')},{r:nf('podcast')},{r:nf('episode')},{r:nf('guests')},{r:nf('loop')},{r:nf('space')},{r:nf('out')},{r:nf('p1')},{r:nf('counter')},{r:nf('rally')},{r:nf('p2')},{r:nf('p3')},{r:nf('prayer')},{r:nf('toc')},{r:nf('biz')},{r:nf('mkt')},{r:nf('found')},{r:MAP,c:'far final'}];
+var cam=0,PRAY=15;
 function place(){var r=FR[cam].r,vw=view.clientWidth,vh=view.clientHeight,s=Math.min(vw/r[2],vh/r[3]);
   var tx=(vw-r[2]*s)/2-r[0]*s,ty=(vh-r[3]*s)/2-r[1]*s;
   world.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
@@ -580,7 +599,7 @@ $('#b-links').onclick=function(e){e.stopPropagation();panels('p-links')};
 $('#b-read').onclick=function(e){e.stopPropagation();panels('p-src')};
 document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(e){e.stopPropagation();panels('')}});
 document.querySelectorAll('.panel').forEach(function(p){p.addEventListener('click',function(e){if(p.id!=='p-check'&&p.id!=='core10'&&p.id!=='p-mystery')e.stopPropagation()})});
-var swiped=0,pd=null,NODEFR={'n-core':0,'n-social':3,'n-podcast':4,'n-space':7,'n-out':8,'n-biz':16};
+var swiped=0,pd=null,NODEFR={'n-core':0,'n-social':3,'n-podcast':4,'n-space':8,'n-out':9,'n-biz':17};
 var pts={},pin=null;
 function pdist(){var k=Object.keys(pts);if(k.length<2)return 0;var a=pts[k[0]],b=pts[k[1]];return Math.hypot(a.x-b.x,a.y-b.y)}
 view.addEventListener('pointerdown',function(e){pts[e.pointerId]={x:e.clientX,y:e.clientY};if(Object.keys(pts).length===2){pin={d:pdist(),done:false};pd=null;return}pd={x:e.clientX,y:e.clientY,lx:e.clientX}});
@@ -598,7 +617,7 @@ view.addEventListener('click',function(e){if(e.target.closest('a'))return;if(Dat
   if(world.classList.contains('far')){var n=e.target.closest('.node');if(n&&NODEFR[n.id]!=null){quiet();cam=NODEFR[n.id];place();return}}
   next()});
 document.querySelectorAll('.egg').forEach(function(g,i){g.addEventListener('click',function(e){e.stopPropagation();if(i>4||g.classList.contains('open'))return;g.classList.add('wob');setTimeout(function(){g.classList.add('open');g.classList.remove('wob')},440)})});
-(function(){var v=$('#vid'),f=$('#film');f.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-swiped<450)return;if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else v.pause()});v.addEventListener('play',function(){f.classList.add('playing')});v.addEventListener('pause',function(){f.classList.remove('playing')});v.addEventListener('ended',function(){f.classList.remove('playing')})})();
+(function(){var v=$('#vid'),f=$('#film');if(!v)return;f.addEventListener('click',function(e){e.stopPropagation();if(Date.now()-swiped<450)return;if(v.paused){var r=v.play();if(r&&r.catch)r.catch(function(){})}else v.pause()});v.addEventListener('play',function(){f.classList.add('playing')});v.addEventListener('pause',function(){f.classList.remove('playing')});v.addEventListener('ended',function(){f.classList.remove('playing')})})();
 $('#h-prev').onclick=function(){prev()};$('#h-next').onclick=function(){next()};
 $('#h-map').onclick=function(){quiet();if(busy){skip=true;if(wake)wake()}panels('');cam=2;place()};
 /* the sphere: one dot per answer, spins, flings with a swipe */
